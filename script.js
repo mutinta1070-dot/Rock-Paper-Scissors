@@ -4,6 +4,7 @@ let computerScore = 0;
 const buttons = document.querySelectorAll("#choices button");
 const resultsDiv = document.querySelector("#results");
 const scoreDiv = document.querySelector("#score");
+const restartBtn = document.querySelector("#restart");
 
 function getComputerChoice() {
   const randomNumber = Math.random();
@@ -37,6 +38,7 @@ function playRound(humanChoice, computerChoice) {
     const winner = humanScore === 5 ? "You win the game!" : "Computer wins the game!";
     resultsDiv.textContent = `Game Over! ${winner}`;
     buttons.forEach((btn) => (btn.disabled = true));
+    restartBtn.hidden = false;
   }
 }
 
@@ -44,4 +46,13 @@ buttons.forEach((button) => {
   button.addEventListener("click", () => {
     playRound(button.id, getComputerChoice());
   });
+});
+
+restartBtn.addEventListener("click", () => {
+  humanScore = 0;
+  computerScore = 0;
+  resultsDiv.textContent = "Choose a move to start!";
+  scoreDiv.textContent = "You: 0 | Computer: 0";
+  buttons.forEach((btn) => (btn.disabled = false));
+  restartBtn.hidden = true;
 });
